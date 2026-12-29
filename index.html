@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Casey Hugg's data analytics portfolio, coursework, skills and professional development.">
+  <title>Casey Hugg | Data Analytics Portfolio</title>
+  <style>
+    /* DESIGN: change these colors to personalize the website. */
+    :root {
+      --background: #100d18;
+      --text: #f9f6ff;
+      --muted: #c7bed4;
+      --accent: #e5b5ff;
+      --card: rgba(27, 20, 39, .78);
+      --line: rgba(240, 222, 255, .19);
+      --paper: #f7f1e9;
+      --ink: #20172a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--background); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f5b7ff; outline-offset: 5px; }
+    button { font: inherit; }
+    /* Animated light ribbons sit behind the content. */
+    #aurora { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 15% 20%, #281433 0%, transparent 50%),
+                  radial-gradient(ellipse at 95% 70%, #331120 0%, transparent 52%), #100d18; }
+    .wrap { position: relative; z-index: 2; max-width: 1120px; width: min(92%, 1120px); margin: auto; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 29px 0 34px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 650; letter-spacing: .01em; }
+    .mark { height: 34px; width: 34px; display: grid; place-items: center; border-radius: 12px;
+      background: #ead0ff; color: #282034; font-size: 12px; font-weight: 800; }
+    nav { display: flex; gap: 25px; color: var(--muted); font-size: .87rem; }
+    nav a:hover { color: #fff; }
+    .card { border: 1px solid var(--line); border-radius: 25px; background: var(--card);
+      box-shadow: 0 16px 45px #08061045; backdrop-filter: blur(14px); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, .85fr); gap: 18px; }
+    .intro { padding: clamp(27px, 5vw, 57px); }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .19em;
+      text-transform: uppercase; margin: 0 0 17px; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font-size: clamp(2.5rem, 6vw, 5.15rem); font-weight: 500; letter-spacing: -.065em;
+      line-height: .98; margin-bottom: 20px; }
+    h1 span { display: block; color: #e4baff; }
+    .lead { max-width: 38rem; color: #d7cede; font-size: clamp(1rem, 1.35vw, 1.15rem); margin-bottom: 26px; }
+    .cta { display: inline-flex; align-items: center; gap: 13px; background: #f3e5ff; color: #2b1a3a;
+      border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: .86rem; }
+    .cta:hover { background: white; }
+    .profile { padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(160deg, #2c2248e6, #231626d6); }
+    .avatar { width: min(148px, 64%); aspect-ratio: 1; border-radius: 50%; margin: 4px auto 24px;
+      display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, #f2ccff, #a981c5 62%, #7b487d);
+      box-shadow: 0 0 35px #b076ff40; color: #271331; font: 500 2.9rem Georgia, serif; border: 2px solid #f6dcff9c; }
+    .profile h2 { font-size: 1.55rem; font-weight: 600; margin: 0 0 4px; letter-spacing: -.025em; }
+    .profile p { margin: 0 0 16px; color: #dacfdf; font-size: .92rem; }
+    .profile a { display: inline-flex; align-self: flex-start; gap: 7px; font-size: .85rem;
+      padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; }
+    section { scroll-margin-top: 24px; margin-top: 43px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.55rem, 3.5vw, 2.3rem); letter-spacing: -.035em; font-weight: 550; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .86rem; text-align: right; }
+    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .project { background: var(--paper); color: var(--ink); border-radius: 23px; padding: 22px; min-height: 220px;
+      display: flex; flex-direction: column; border: 1px solid #ffffffaf; box-shadow: 0 12px 38px #0003; }
+    .project:nth-child(2) { background: #eee8fa; }
+    .project:nth-child(3) { background: #f4e6e8; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+    .icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      background: #2c1e3d0d; border: 1px solid #5b366a21; color: #765391; }
+    .icon svg { width: 25px; height: 25px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+    .tag { padding: 4px 9px; border-radius: 999px; color: #65475d; background: #79536e10; font-size: .66rem;
+      text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+    .project h3 { margin: auto 0 7px; font-size: 1.23rem; letter-spacing: -.025em; line-height: 1.2; }
+    .project p { margin: 0; font-size: .87rem; line-height: 1.5; color: #65596a; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .detail { padding: 26px; }
+    .detail h3 { font-size: 1.18rem; font-weight: 600; margin-bottom: 8px; }
+    .detail p { color: var(--muted); margin-bottom: 15px; font-size: .93rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: .78rem; color: #ece1f6; }
+    .credential { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .credential:last-child { border: 0; padding-bottom: 0; }
+    .credential strong { font-weight: 600; font-size: .92rem; }
+    .credential span { display: block; color: var(--muted); font-size: .8rem; }
+    footer { margin: 42px 0 0; padding: 21px 0 30px; border-top: 1px solid var(--line); color: var(--muted);
+      font-size: .8rem; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .motion { border: 1px solid var(--line); color: #eee4fa; background: #190f25b5; border-radius: 999px;
+      padding: 6px 12px; cursor: pointer; font-size: .78rem; }
+    @media(max-width: 760px) {
+      .header { flex-wrap: wrap; padding-bottom: 22px; }
+      nav { gap: 18px; flex-wrap: wrap; }
+      .hero { grid-template-columns: 1fr; gap: 12px; }
+      .profile { gap: 10px; }
+      .avatar { width: 100px; margin: 0 auto 12px; font-size: 2rem; }
+      .projects { grid-template-columns: 1fr; gap: 12px; }
+      .project { min-height: 170px; }
+      .details { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; gap: 3px; }
+      .section-heading p { text-align: left; }
+    }
+    @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <header class="wrap header">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">CH</span> Casey Hugg</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
+    </nav>
+  </header>
+  <main class="wrap" id="home">
+    <!-- HOMEPAGE: edit this introduction as your training progresses. -->
+    <div class="hero">
+      <div class="card intro">
+        <p class="eyebrow">Data analytics portfolio</p>
+        <h1>Turning data into <span>insight.</span></h1>
+        <p class="lead">I'm Casey Hugg, an aspiring data analyst studying through Merit America. I'm building skills in organizing information, exploring patterns, and using data to solve problems.</p>
+        <a class="cta" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
+      </div>
+      <aside class="card profile">
+        <!-- PROFILE PHOTO PLACEHOLDER: replace this with an image when ready. -->
+        <div class="avatar" aria-label="Casey Hugg initials">CH</div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:7px">Meet the analyst</p>
+          <h2>Casey Hugg</h2>
+          <p>Data Analytics Learner<br>Merit America</p>
+          <a href="https://github.com/analyticsbycasey">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
+    <!-- PROJECTS: these are placeholders, not completed projects. -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">My projects</h2>
+        <p>Coursework and case studies coming soon.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="project-top">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="5" width="20" height="18" rx="2"/><path d="M4 11h20M4 17h20M11 5v18M17 5v18"/></svg></span>
+            <span class="tag">Coming soon</span>
+          </div>
+          <h3>Project 01</h3><p>Spreadsheet analysis and data cleaning. Placeholder for future coursework.</p>
+        </article>
+        <article class="project">
+          <div class="project-top">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 28 28"><ellipse cx="14" cy="7" rx="9" ry="3.5"/><path d="M5 7v13c0 2 4 4 9 4s9-2 9-4V7M5 13c0 2 4 4 9 4s9-2 9-4"/></svg></span>
+            <span class="tag">Coming soon</span>
+          </div>
+          <h3>Project 02</h3><p>SQL and database analysis. Placeholder for future coursework.</p>
+        </article>
+        <article class="project">
+          <div class="project-top">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 4v19h19M9 19v-6h4v6M15 19V9h4v10M21 19V5h4v14"/></svg></span>
+            <span class="tag">Coming soon</span>
+          </div>
+          <h3>Project 03</h3><p>Data visualization and dashboards. Placeholder for future coursework.</p>
+        </article>
+      </div>
+    </section>
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-heading"><h2 id="skills-title">Skills &amp; learning</h2><p>Learning one project at a time.</p></div>
+      <div class="details">
+        <article class="card detail">
+          <h3>Tools I'm learning</h3>
+          <p>Building a foundation in the data analysis process.</p>
+          <div class="pills"><span class="pill">Spreadsheets</span><span class="pill">SQL</span><span class="pill">BigQuery</span><span class="pill">Data cleaning</span><span class="pill">Data visualization</span></div>
+        </article>
+        <article class="card detail">
+          <h3>Education &amp; credentials</h3>
+          <div class="credential"><strong>Merit America</strong><span>Data Analytics training · In progress</span></div>
+          <div class="credential"><strong>Intuit Bookkeeping</strong><span>Bookkeeping badge</span></div>
+          <div class="credential"><strong>QuickBooks Online</strong><span>ProAdvisor badge</span></div>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>Casey Hugg · Data Analytics Portfolio</span>
+      <button class="motion" id="motion" type="button" aria-pressed="false">Pause animation</button>
+    </footer>
+  </main>
+  <script>
+    // BACKGROUND: original animated ribbons. They are decorative, not project data.
+    const canvas = document.getElementById('aurora');
+    const ctx = canvas.getContext('2d');
+    const motion = document.getElementById('motion');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let w, h, frame = 0, t = 0, previous = 0, paused = reduced.matches;
+
+    function resize() {
+      w = innerWidth; h = innerHeight;
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      draw(t);
+    }
+    function ribbon(time, offset, tilt, colors) {
+      const strands = 38, steps = 92;
+      const gradient = ctx.createLinearGradient(0, h*.18, w, h*.85);
+      colors.forEach((color, i) => gradient.addColorStop(i/(colors.length-1), color));
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = gradient;
+      for (let j=0;j<strands;j++) {
+        const v = j/(strands-1) - .5;
+        ctx.globalAlpha = .035 + .10*Math.pow(1-Math.abs(v*2),2);
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        for (let i=0;i<=steps;i++) {
+          const u = i/steps;
+          const x = w*(-.15 + u*1.3) +
+            Math.sin(u*8.0 + time*.65 + offset)*w*.06 +
+            v*w*.085*Math.sin(u*7.5+time*.8+offset);
+          const center = .5 + tilt*(u-.5) +
+            .245*Math.sin(u*6.5+time*.53+offset) +
+            .095*Math.cos(u*11.8-time*.4+offset);
+          const width = .16 + .12*Math.sin(u*5.9-time*.56+offset);
+          const fold = v*Math.cos(u*8.9+time*.6+offset) +
+            .25*Math.sin(v*7 + u*13+time*.55+offset);
+          const y = h*(center + width*fold);
+          if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = .2;
+      ctx.lineWidth = 4;
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = colors[1];
+      ctx.beginPath();
+      for(let i=0;i<=steps;i++){
+        const u=i/steps;
+        const x=w*(-.15+u*1.3)+Math.sin(u*8+time*.65+offset)*w*.06;
+        const y=h*(.5+tilt*(u-.5)+.245*Math.sin(u*6.5+time*.53+offset)+.095*Math.cos(u*11.8-time*.4+offset));
+        if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke(); ctx.shadowBlur=0; ctx.globalAlpha=1;
+    }
+    function draw(time) {
+      ctx.clearRect(0,0,w,h);
+      ribbon(time, 1.8,-.45,['#3916ff','#9a1cff','#f831e8','#ff6598']);
+      ribbon(time*.84, 4.8,.8,['#6a124b','#e73066','#ff6943','#e5a759']);
+      ctx.globalCompositeOperation='source-over';
+    }
+    function animate(now) {
+      if(paused) return;
+      if(previous) t += Math.min((now-previous)/1000,.05);
+      previous=now;
+      draw(t);
+      frame=requestAnimationFrame(animate);
+    }
+    function setPaused(value) {
+      paused=value;
+      motion.textContent=paused?'Play animation':'Pause animation';
+      motion.setAttribute('aria-pressed',String(paused));
+      cancelAnimationFrame(frame);
+      previous=0;
+      if(!paused) frame=requestAnimationFrame(animate);
+      else draw(t);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    motion.addEventListener('click', () => setPaused(!paused));
+    reduced.addEventListener('change', e => setPaused(e.matches));
+    setPaused(paused);
+  </script>
+</body>
+</html>
