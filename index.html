@@ -26,9 +26,13 @@
     button { font: inherit; }
     /* Animated light ribbons sit behind the content. */
     #aurora { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: 0;
-      background: radial-gradient(ellipse at 15% 20%, #281433 0%, transparent 50%),
-                  radial-gradient(ellipse at 95% 70%, #331120 0%, transparent 52%), #100d18; }
+ body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000000;
+}
     .wrap { position: relative; z-index: 2; max-width: 1120px; width: min(92%, 1120px); margin: auto; }
     .header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 29px 0 34px; }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 650; letter-spacing: .01em; }
@@ -217,15 +221,6 @@
       next=new Float32Array(ink.length);
       pixels=ctx.createImageData(W,H);
       mouse.active=false;
-      // Begin with soft, curved magenta and amber ink clouds.
-      for(let i=0;i<60;i++){
-        const u=i/59;
-        splat(W*(.08+.82*u),H*(.50+.28*Math.sin(u*6.8)),H*.073,colors[0],.32);
-        splat(W*(.04+.92*u),H*(.47+.28*Math.cos(u*7.5+.8)),H*.062,colors[2],.16);
-        splat(W*(.08+.84*u),H*(.51+.27*Math.sin(u*6.4+.37)),H*.065,colors[1],.22);
-      }
-      // Let the ink curl a little before the first visible frame.
-      for(let i=0;i<24;i++)flow(time+i*.035);
       paint();
     }
 
@@ -235,7 +230,7 @@
       const force=Math.hypot(mouse.dx,mouse.dy);
       const swirling=mouse.active?Math.min(1,force*.35):0;
       const radius=Math.max(9,H*.19), rad2=radius*radius;
-      const decay=.992;
+      const decay=.975;
       for(let y=0;y<H;y++){
         for(let x=0;x<W;x++){
           const nx=x/W,ny=y/H;
@@ -266,10 +261,6 @@
       [ink,next]=[next,ink];
       // Slowly replenish the ambient colors instead of drawing lines.
       const r=H*.069;
-      splat(W*(.10+.065*Math.sin(t*.47)),H*(.55+.25*Math.sin(t*.38)),r,colors[0],.17);
-      splat(W*(.82+.08*Math.sin(t*.35)),H*(.35+.23*Math.cos(t*.41)),r,colors[1],.15);
-      splat(W*(.43+.09*Math.sin(t*.57)),H*(.78+.10*Math.cos(t*.83)),r*.8,colors[2],.12);
-      splat(W*(.68+.11*Math.cos(t*.44)),H*(.14+.08*Math.sin(t*.47)),r*.9,colors[3],.13);
       if(swirling>.01){
         const c=colors[Math.floor(t*.65)%colors.length];
         splat(mx,my,r*.82,c,swirling*.24);
